@@ -16,13 +16,13 @@ A low-cost, 3-axis desktop CNC machine for engraving printed circuit boards (PCB
 <!-- VIDEO: upload the video to YouTube and replace VIDEO_ID (appears twice).
      Or drag and drop an .mp4 under 10 MB directly into this README in GitHub's web editor. -->
 
-[![CNC making a PCB](https://img.youtube.com/vi/VIDEO_ID/0.jpg)](https://youtu.be/kZ4Cfr5K4Wc)
+[![CNC making a PCB](https://img.youtube.com/vi/kZ4Cfr5K4Wc/0.jpg)](https://youtu.be/kZ4Cfr5K4Wc)
 
 ### 2D plotting test
 
 <!-- VIDEO: replace VIDEO_ID -->
 
-[![CNC 2D plotting test](https://img.youtube.com/vi/VIDEO_ID/0.jpg)](https://youtu.be/fv-5Ndg8qSY)
+[![CNC 2D plotting test](https://img.youtube.com/vi/fv-5Ndg8qSY/0.jpg)](https://youtu.be/fv-5Ndg8qSY)
 
 ---
 
@@ -100,7 +100,7 @@ Full drawings are in [`docs/drawings.pdf`](docs/drawings.pdf).
 
 <!-- VIDEO: replace VIDEO_ID -->
 
-[![CNC construction](https://img.youtube.com/vi/VIDEO_ID/0.jpg)](https://www.youtube.com/watch?v=VIDEO_ID)
+[![CNC construction](https://img.youtube.com/vi/f-WOsoaMOew/0.jpg)](https://youtu.be/f-WOsoaMOew)
 
 ---
 
