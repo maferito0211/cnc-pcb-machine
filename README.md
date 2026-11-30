@@ -48,12 +48,11 @@ A low-cost, 3-axis desktop CNC machine for engraving printed circuit boards (PCB
 ├── README.md
 ├── BOM.md                  Bill of materials and costs
 ├── docs/
-│   ├── paper.pdf           Sizing and construction paper (Spanish, English abstract)
-│   ├── user_manual.pdf     User manual
-│   ├── drawings.pdf        Mechanical, electronic and software drawings
-│   └── presentation.pdf    Project presentation
-├── firmware/               Arduino code
-└── media/                  Photos and renders
+│   ├── Paper - Sizing and Construction of a CNC Machine for PCB.pdf           Sizing and construction paper (Spanish, English abstract)
+│   ├── User Manual.pdf     User manual
+│   ├── Drawings - Informáticos, Electrónicos y Mecánicos.pdf        Mechanical, electronic and software drawings
+│   └── Presentation - CNC Machine for PCB Manufacturing.mp4    Project presentation
+└── firmware/               Arduino code
 ```
 
 ---
