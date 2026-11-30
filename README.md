@@ -93,7 +93,7 @@ With the driver mounted on the shield and powered, measure the voltage between t
 
 **Steps per millimeter.** 200 steps/rev ÷ 8 mm/rev = **25 steps/mm** (full step). If this value is wrong, the machine will drift or follow the wrong path.
 
-Full drawings are in [`docs/drawings.pdf`](docs/Drawings - Informáticos, Electrónicos y Mecánicos.pdf).
+Full drawings are in [`docs/drawings.pdf`](docs/Drawings%20-%20Informáticos,%20Electrónicos%20y%20Mecánicos.pdf).
 
 ### Construction video
 
@@ -127,7 +127,7 @@ The Arduino runs **GRBL**. Upload the code in [`firmware/`](firmware/) from the 
 4. Turn on the rotary tool manually and set it to **maximum speed**.
 5. Set the origin in Universal G-Code Sender and start the job.
 
-See the [user manual](docs/User Manual.pdf) for details.
+See the [user manual](docs/User%20Manual.pdf) for details.
 
 ---
 
@@ -149,10 +149,10 @@ From the conclusions of the paper:
 
 ## Documentation
 
-- [Paper: _Dimensionamiento y Construcción de una Máquina CNC para PCB_](docs/Paper - Sizing and Construction of a CNC Machine for PCB.pdf) (Spanish, English abstract)
-- [User manual](docs/User Manual.pdf)
-- [Drawings](docs/Drawings - Informáticos, Electrónicos y Mecánicos.pdf)
-- [Presentation](docs/Presentation - CNC Machine for PCB Manufacturing.mp4)
+- [Paper: _Dimensionamiento y Construcción de una Máquina CNC para PCB_](docs/Paper%20-%20Sizing%20and%20Construction%20of%20a%20CNC%20Machine%20for%20PCB.pdf) (Spanish, English abstract)
+- [User manual](docs/User%20Manual.pdf)
+- [Drawings](docs/Drawings%20-%20Informáticos,%20Electrónicos%20y%20Mecánicos.pdf)
+- [Presentation](docs/Presentation%20-%20CNC%20Machine%20for%20PCB%20Manufacturing.mp4)
 - [Bill of Materials](BOM.md)
 
 ## Authors
