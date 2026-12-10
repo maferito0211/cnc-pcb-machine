@@ -36,7 +36,7 @@ A low-cost, 3-axis desktop CNC machine for engraving printed circuit boards (PCB
 | **Spindle**    | Rotary tool (Mototool)                                                       |
 | **Controller** | Arduino Uno + CNC Shield + A4988 drivers                                     |
 | **Firmware**   | GRBL                                                                         |
-| **Software**   | Inkscape (vectorizing and G-code), Universal G-Code Sender (machine control) |
+| **Software**   | Inkscape (vectorizing and G-code), Universal Gcode Sender (machine control) |
 | **Power**      | 12 V / 3 A supply                                                            |
 | **Resolution** | 25 steps/mm (1.8° motors, 8 mm/rev lead screw)                               |
 
@@ -48,7 +48,7 @@ A low-cost, 3-axis desktop CNC machine for engraving printed circuit boards (PCB
 ├── README.md
 ├── BOM.md                  Bill of materials and costs
 ├── docs/
-│   ├── Paper - Sizing and Construction of a CNC Machine for PCB.pdf           Sizing and construction paper (Spanish, English abstract)
+│   ├── Paper - Sizing and Construction of a CNC Machine for PCB.pdf           Sizing and construction paper (English, Spanish abstract)
 │   ├── User Manual.pdf     User manual
 │   ├── Drawings - Informáticos, Electrónicos y Mecánicos.pdf        Mechanical, electronic and software drawings
 │   └── Presentation - CNC Machine for PCB Manufacturing.mp4    Project presentation
@@ -77,9 +77,9 @@ The machine was designed and assembled in Fusion 360 before building, using the 
 | CNC Shield               | Connects up to 4 stepper drivers to the Arduino         |
 | A4988 drivers (×3)       | Control motor current and direction, with microstepping |
 | NEMA 17 motors (×3)      | 1.8°/step bipolar steppers, one per axis                |
-| 12 V / 3 A power supply  | Powers the motors and drivers                           |
+| 12 V / 3 A power supply  | Powers the motors (through the drivers)                 |
 
-**Power sizing.** Worst-case draw is 3 motors × 400 mA + 3 drivers × 400 mA = **2.4 A**, so a 12 V / 3 A supply is used. The 12 V / 2 A supply included in the kit is not enough.
+**Power sizing.** Worst-case draw is 3 motors × 2 phases × 400 mA = **2.4 A**, so a 12 V / 3 A supply is used. The A4988 drivers only pass this current to the motors; their logic is powered from the Arduino's 5 V. The 12 V / 2 A supply included in the kit is not enough.
 
 **A4988 driver calibration.** Set the reference voltage to match the motor current:
 
@@ -107,13 +107,13 @@ Full drawings are in [`docs/drawings.pdf`](docs/Drawings%20-%20Informáticos,%20
 
 1. **Design the circuit** in any PCB tool (EasyEDA was used here) and export it as an image.
 2. **Vectorize** the image in [Inkscape](https://inkscape.org/) and **generate the G-code** from the same program.
-3. **Connect** to the Arduino with [Universal G-Code Sender](https://winder.github.io/ugs_website/), set the origin (home) manually, and send the G-code.
+3. **Connect** to the Arduino with [Universal Gcode Sender](https://winder.github.io/ugs_website/), set the work zero manually, and send the G-code.
 
 The Arduino must stay connected to the computer during the whole job, because G-code is streamed continuously.
 
 ## Firmware
 
-The Arduino runs **GRBL**. Upload the code in [`firmware/`](firmware/) from the Arduino IDE, then connect through Universal G-Code Sender.
+The Arduino runs **GRBL**. Upload the code in [`firmware/`](firmware/) from the Arduino IDE, then connect through Universal Gcode Sender.
 
 ---
 
@@ -125,7 +125,7 @@ The Arduino runs **GRBL**. Upload the code in [`firmware/`](firmware/) from the 
    - **V-bit (0.1 mm tip)** for engraving traces.
    - **Small drill bit** for component holes.
 4. Turn on the rotary tool manually and set it to **maximum speed**.
-5. Set the origin in Universal G-Code Sender and start the job.
+5. Set the work zero in Universal Gcode Sender and start the job.
 
 See the [user manual](docs/User%20Manual.pdf) for details.
 
@@ -134,14 +134,14 @@ See the [user manual](docs/User%20Manual.pdf) for details.
 ## Results
 
 - After bed leveling, the machine engraved accurate test squares and then a working **blinking-LED circuit** designed in EasyEDA.
-- A uniform engraving was obtained with feed rates between **100 and 200**. A feed rate of 200 with a 1 mm bit at maximum spindle speed gave the most uniform traces.
+- A uniform engraving was obtained with feed rates between **100 and 200 mm/min**. A feed rate of 200 mm/min with the 0.1 mm V-bit at maximum spindle speed gave the most uniform traces.
 
 ## Key findings
 
 From the conclusions of the paper:
 
-- **Bed leveling matters more than a level bed.** The tool must enter the board perpendicularly, which does not always mean the bed is level.
-- **Spindle speed should be as high as possible**, with a feed of 200 for clean, uniform traces.
+- **The bed must be parallel to the machine's XY plane** so the tool enters the board perpendicularly; a bed that is level according to a spirit level is not necessarily parallel to this plane.
+- **Spindle speed should be as high as possible**, with a feed of 200 mm/min for clean, uniform traces.
 - **An undersized power supply** causes motor vibration or stalling.
 - **Steps/mm and A4988 Vref must be calibrated.** Otherwise the machine can drift, follow the wrong path or overload the drivers.
 
@@ -149,7 +149,7 @@ From the conclusions of the paper:
 
 ## Documentation
 
-- [Paper: _Dimensionamiento y Construcción de una Máquina CNC para PCB_](docs/Paper%20-%20Sizing%20and%20Construction%20of%20a%20CNC%20Machine%20for%20PCB.pdf) 
+- [Paper: _Sizing and Construction of a CNC Machine for PCB_](docs/Paper%20-%20Sizing%20and%20Construction%20of%20a%20CNC%20Machine%20for%20PCB.pdf) 
 - [User manual](docs/User%20Manual.pdf)
 - [Drawings](docs/Drawings%20-%20Informáticos,%20Electrónicos%20y%20Mecánicos.pdf)
 - [Video Presentation](docs/Video%20Presentation%20-%20CNC.md)
@@ -157,8 +157,8 @@ From the conclusions of the paper:
 
 ## Authors
 
+- **María Fernanda Maldonado**
 - **Harold Lucero**
 - **Sebastián Betancourt**
-- **María Fernanda Maldonado**
 
 Mechatronics Engineering, Universidad Internacional del Ecuador (UIDE), Quito, 2021.
