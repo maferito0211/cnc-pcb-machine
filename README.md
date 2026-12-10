@@ -152,7 +152,7 @@ From the conclusions of the paper:
 - [Paper: _Dimensionamiento y Construcción de una Máquina CNC para PCB_](docs/Paper%20-%20Sizing%20and%20Construction%20of%20a%20CNC%20Machine%20for%20PCB.pdf) (Spanish, English abstract)
 - [User manual](docs/User%20Manual.pdf)
 - [Drawings](docs/Drawings%20-%20Informáticos,%20Electrónicos%20y%20Mecánicos.pdf)
-- [Presentation](docs/Presentation%20-%20CNC%20Machine%20for%20PCB%20Manufacturing.mp4)
+- [Video Presentation](docs/Video%20Presentation%20-%20CNC.md)
 - [Bill of Materials](BOM.md)
 
 ## Authors
